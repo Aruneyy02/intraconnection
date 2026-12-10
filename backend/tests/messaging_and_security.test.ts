@@ -211,6 +211,7 @@ describe('Real-Time Messaging, Encryption at Rest, Authorization & Restart Persi
     const restarted = await startTestServer();
     const bobSock2 = await connectSocket(restarted.url, bob.cookieHeader);
     clients.push(bobSock2);
+    await waitForPresence(bob.user.id, true);
 
     const historyRes = await bob.agent.get(`/api/conversations/${groupConvId}/messages`);
     expect(historyRes.status).toBe(200);
